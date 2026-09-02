@@ -24,6 +24,7 @@ Reddit (465 posts)      Mendeley (n=534)      Kaggle (n=91)
    - VADER sentiment     - Cronbach's alpha
    - BERTopic topics     - chi-square, ANOVA + Tukey
    - spaCy PhraseMatcher - ordinal logistic regression
+     (deductive, automated)
        └───────────┬───────────┘
         integration: convergence matrix,
         Mann-Whitney U, joint display
@@ -49,16 +50,17 @@ Ordinal regression: attitude toward use is the dominant predictor of adoption in
 ![Ordinal regression odds ratios](output/figures/fig04_ordinal_regression.png)
 *Odds ratios from the ordinal logistic regression.*
 
-**Reddit (n=465).** Qualitative codes and their sentiment:
+**Reddit (n=465).** Four deductive codes were applied automatically with spaCy PhraseMatcher against pre-defined phrase dictionaries, alongside inductive BERTopic clusters. No posts were hand-coded; the codes are keyword matches, not human judgments.
 
-| Code | Posts | Mean sentiment |
-|---|---|---|
-| Academic integrity | 134 (28.8%) | 0.389 |
-| Learning enhancement | 39 (8.4%) | 0.795 |
-| Job displacement | 31 (6.7%) | 0.762 |
-| Privacy concerns | 19 (4.1%) | 0.672 |
+| Code | Posts | Mean sentiment | Median sentiment |
+|---|---|---|---|
+| Academic integrity | 134 (28.8%) | 0.389 | 0.920 |
+| Learning enhancement | 39 (8.4%) | 0.795 | 0.983 |
+| Job displacement | 31 (6.7%) | 0.762 | 0.987 |
+| Privacy concerns | 19 (4.1%) | 0.672 | 0.990 |
+| Uncoded (baseline) | 264 | 0.611 | 0.933 |
 
-Academic-integrity posts score significantly lower in sentiment than the other groups (p<0.01, medium effect).
+Mann-Whitney U puts academic-integrity sentiment significantly below every other code group (vs learning enhancement, U=1832, p=0.005, r=0.299). Both the mean and the median are reported because VADER's compound score saturates on long concatenated posts: the medians all sit above 0.9 and compress the differences, so the means separate the groups better here even though the medians are the more robust statistic in general.
 
 **Integration.** Survey and Reddit themes mostly converge (academic integrity, learning enhancement, job displacement all appear in both), but diverge on utility: surveys call AI effective while the academic-writing discourse is the most negative topic. Educator policy shows up only on Reddit, so it complements rather than converges.
 
@@ -101,7 +103,7 @@ ai-education-mixed-methods/
 - **Reddit isn't a random sample.** Posts were collected by search relevance, so the corpus skews toward high-engagement discussion; it's discourse, not a representative survey.
 - **The surveys aren't representative either.** Mendeley is Indonesian universities, Kaggle is Romanian students, so generalizing beyond those populations is a stretch, and comparing them to a mostly-English Reddit corpus is apples-to-oranges in places.
 - **VADER is a rough instrument here.** Compound scores saturate on long concatenated text, so the median is more trustworthy than the mean, and VADER is tuned for social media rather than the survey text.
-- **PhraseMatcher coding can misfire.** Keyword-based qualitative coding produces false positives on general AI terminology, so the code counts are approximate.
+- **The qualitative coding is automated, not human.** PhraseMatcher flags posts containing pre-defined phrases; it does not read them. That produces false positives on general AI terminology, no inter-rater reliability, and no ability to catch a theme expressed in language the dictionary does not contain. The code counts are approximate and should be read as a deductive keyword pass, not as hand coding.
 - **One subscale is borderline.** The actual-use-pattern subscale reliability is α=0.672, so results involving it are read cautiously.
 
 ## References
